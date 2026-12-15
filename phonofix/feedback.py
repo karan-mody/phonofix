@@ -126,7 +126,7 @@ def explain(status: str, expected: str | None, heard: str | None) -> dict | None
         details: list[str] = []
     elif status == "extra":
         headline = f"You added an extra /{heard}/."
-        details = ["English often has consonant clusters with no vowel in between. Try not to insert one."] if heard in VOWELS else []
+        details = ["Learners often slip a short vowel between or after consonants (“e-street”, “bed-uh”). Go straight to the next sound."] if heard in VOWELS else []
     else:
         headline = f"Expected {_ref(expected)}, but it sounded like {_ref(heard)}."
         if expected in CONSONANTS and heard in CONSONANTS:
