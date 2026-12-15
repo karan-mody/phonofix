@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhonoFix · pronunciation coach</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗣️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PhonoFix</h1>
+      <p class="sub">Say one English word. See exactly which sound was off, and how to fix it. Accent differences that don't change the word aren't counted as mistakes.</p>
+    </header>
+
+    <section class="card">
+      <label for="word">Word to practice</label>
+      <div class="row">
+        <input id="word" type="text" value="think" autocomplete="off" spellcheck="false">
+        <button id="listen" class="secondary" title="Hear it with your browser's voice">🔊 Hear it</button>
+      </div>
+      <div id="suggest" class="suggest">
+        Try:
+        <button>think</button><button>very</button><button>sheep</button>
+        <button>world</button><button>three</button><button>vision</button><button>rhythm</button>
+      </div>
+      <p id="target" class="target"></p>
+
+      <button id="record" class="record" disabled>
+        <span class="dot"></span><span id="record-label">Hold to record</span>
+      </button>
+      <p class="hint">Hold the button (or the space bar), say the word, then let go.</p>
+      <p id="status" class="status" role="status"></p>
+      <audio id="playback" controls hidden></audio>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <div class="result-head">
+        <div>
+          <div class="ipa-line"><span class="k">Expected</span> <span id="r-expected" class="ipa"></span></div>
+          <div class="ipa-line"><span class="k">You said</span> <span id="r-heard" class="ipa"></span></div>
+        </div>
+        <div id="score" class="score"><span id="score-num">0</span><small>/100</small></div>
+      </div>
+
+      <div id="chips" class="chips"></div>
+      <div class="legend">
+        <span class="lg match">correct</span>
+        <span class="lg accent">accent variant (fine)</span>
+        <span class="lg substitution">different sound</span>
+        <span class="lg missing">skipped</span>
+        <span class="lg extra">added</span>
+      </div>
+
+      <div id="feedback"></div>
+      <p class="meta" id="meta"></p>
+    </section>
+
+    <footer>
+      Phonemes from <code>wav2vec2</code> / Allosaurus · dictionary: CMUdict ·
+      <a href="/docs">API docs</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
