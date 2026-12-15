@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phonofix"
+version = "0.1.0"
+description = "Accent-friendly pronunciation coach: record a word, see which sound was off and how to fix it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "cmudict>=1.0",
+    "panphon>=0.21",
+    "numpy>=1.24",
+    "soundfile>=0.12",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+wav2vec2 = ["torch>=2.1", "transformers>=4.38", "huggingface_hub>=0.20"]
+allosaurus = ["allosaurus>=1.0.2", "torch>=2.1"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+phonofix = "phonofix.cli:main"
+
+[tool.setuptools]
+packages = ["phonofix"]
+
+[tool.setuptools.package-data]
+phonofix = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::SyntaxWarning", "ignore::DeprecationWarning"]

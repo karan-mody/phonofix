@@ -18,7 +18,7 @@ from .audio import prepare
 from .coach import UnknownWordError, analyze
 from .recognizer import get_recognizer
 
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # a few seconds of 16 kHz WAV is ~100 KB
 
 
